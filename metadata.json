@@ -1,0 +1,6 @@
+{
+  "name": "PuneCare Health & Community Network",
+  "description": "Accessible, transparent, and community-driven healthcare portal for residents of Pune, Maharashtra — hospital appointments, live blood bank inventory, medical volunteering, and 24/7 health navigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

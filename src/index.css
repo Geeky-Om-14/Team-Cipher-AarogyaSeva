@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Saira Condensed", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-omni-canvas: #030208;
+  --color-omni-surface: #0B0917;
+  --color-omni-elevated: #110E22;
+  --color-omni-violet: #7C6BF2;
+  --color-omni-violet-hover: #8E7FF7;
+  --color-omni-cobalt: #165BFF;
+  --color-omni-lavender: #A99BFF;
+  --color-omni-emerald: #34D399;
+  --color-omni-rose: #FB7185;
+  --color-omni-amber: #FBBF24;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: #030208;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    letter-spacing: 0.01em;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #8E7FF7;
+    outline-offset: 2px;
+  }
+}
+
+/* Avengeance-inspired Chiseled Heroic Font strictly for Main Headlines */
+.font-headline {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  text-shadow: 0 6px 26px rgba(124, 107, 242, 0.25);
+}
+
+/* Omniscience Deep Obsidian-Indigo Atmospheric Canvas */
+.omni-canvas {
+  background-color: #030208;
+  background-image:
+    radial-gradient(ellipse 68% 45% at 78% 12%, rgba(92, 52, 235, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 15% 42%, rgba(59, 41, 168, 0.1), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 50% 92%, rgba(79, 70, 229, 0.08), transparent 70%);
+}
+
+/* Single-elevation obsidian cards & panels with crisp 1px glass hairlines */
+.omni-card,
+.wakanda-card {
+  background: linear-gradient(165deg, rgba(16, 13, 30, 0.9) 0%, rgba(8, 7, 17, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 18px 42px -22px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.omni-card:hover,
+.wakanda-card:hover {
+  border-color: rgba(124, 107, 242, 0.4);
+  box-shadow:
+    0 24px 50px -20px rgba(0, 0, 0, 0.92),
+    0 0 28px -10px rgba(124, 107, 242, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.omni-panel,
+.wakanda-panel {
+  background: linear-gradient(180deg, rgba(14, 12, 26, 0.92) 0%, rgba(8, 7, 16, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.omni-modal,
+.wakanda-modal {
+  background: linear-gradient(165deg, #120F22 0%, #080712 100%);
+  border: 1px solid rgba(124, 107, 242, 0.28);
+  box-shadow:
+    0 32px 72px -18px rgba(0, 0, 0, 0.95),
+    0 0 40px -12px rgba(124, 107, 242, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Crisp Form Input & Select Polish */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):hover,
+select:hover,
+textarea:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Wakandan Shield Plated Buttons using download__2__363edb76.jpg */
+.btn-omni-primary,
+.btn-vibranium {
+  position: relative;
+  overflow: hidden;
+  background-color: #2A2164;
+  background-image:
+    linear-gradient(135deg, rgba(124, 107, 242, 0.56) 0%, rgba(56, 42, 152, 0.58) 55%, rgba(12, 9, 32, 0.72) 100%),
+    url('/assets/aistudio/download__2__363edb76.jpg');
+  background-size: 100% 100%, 145% auto;
+  background-position: center, 50% 44%;
+  color: #FFFFFF;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.92);
+  border: 1px solid rgba(212, 204, 255, 0.42);
+  box-shadow:
+    0 8px 24px -6px rgba(124, 107, 242, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.55);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, filter 0.18s ease, background-position 0.35s ease;
+}
+
+.btn-omni-primary::after,
+.btn-vibranium::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.26) 50%, transparent 75%);
+  transform: translateX(-115%);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-omni-primary:hover,
+.btn-vibranium:hover {
+  filter: brightness(1.1);
+  background-position: center, 53% 38%;
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 28px -6px rgba(124, 107, 242, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.btn-omni-primary:hover::after,
+.btn-vibranium:hover::after {
+  transform: translateX(115%);
+}
+
+.btn-omni-primary:active,
+.btn-vibranium:active {
+  transform: translateY(1px);
+}
+
+.btn-vibranium-violet {
+  position: relative;
+  overflow: hidden;
+  background-color: #1639A8;
+  background-image:
+    linear-gradient(135deg, rgba(45, 102, 255, 0.58) 0%, rgba(22, 68, 210, 0.6) 55%, rgba(10, 18, 56, 0.76) 100%),
+    url('/assets/aistudio/download__2__363edb76.jpg');
+  background-size: 100% 100%, 145% auto;
+  background-position: center, 48% 45%;
+  color: #FFFFFF;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.92);
+  border: 1px solid rgba(165, 205, 255, 0.38);
+  box-shadow:
+    0 8px 22px -6px rgba(22, 91, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease, background-position 0.35s ease;
+}
+
+.btn-vibranium-violet:hover {
+  filter: brightness(1.1);
+  background-position: center, 52% 40%;
+  transform: translateY(-1px);
+}
+
+.btn-vibranium-gold,
+.btn-shield-secondary {
+  position: relative;
+  overflow: hidden;
+  background-color: #0D0B18;
+  background-image:
+    linear-gradient(135deg, rgba(14, 12, 26, 0.46) 0%, rgba(9, 7, 18, 0.62) 60%, rgba(5, 4, 10, 0.76) 100%),
+    url('/assets/aistudio/download__2__363edb76.jpg');
+  background-size: 100% 100%, 135% auto;
+  background-position: center, 50% 42%;
+  color: #F8FAFC;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.28);
+  box-shadow:
+    0 8px 20px -8px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, filter 0.18s ease, background-position 0.35s ease;
+}
+
+.btn-vibranium-gold:hover,
+.btn-shield-secondary:hover {
+  border-color: rgba(169, 155, 255, 0.65);
+  filter: brightness(1.14);
+  background-position: center, 54% 38%;
+  transform: translateY(-1px);
+}
+
+.btn-vibranium-crimson {
+  position: relative;
+  overflow: hidden;
+  background-color: #9F1239;
+  background-image:
+    linear-gradient(135deg, rgba(225, 29, 72, 0.72) 0%, rgba(159, 18, 57, 0.68) 55%, rgba(56, 6, 20, 0.82) 100%),
+    url('/assets/aistudio/download__2__363edb76.jpg');
+  background-size: 100% 100%, 190% auto;
+  background-position: center, 50% 44%;
+  color: #FFFFFF;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(253, 164, 175, 0.42);
+  box-shadow:
+    0 8px 22px -6px rgba(225, 29, 72, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease, background-position 0.35s ease;
+}
+
+.btn-vibranium-crimson:hover {
+  filter: brightness(1.1);
+  background-position: center, 54% 40%;
+  transform: translateY(-1px);
+}
+
+.btn-vibranium-dark {
+  position: relative;
+  overflow: hidden;
+  background-color: #090814;
+  background-image:
+    linear-gradient(135deg, rgba(16, 14, 28, 0.66) 0%, rgba(8, 7, 16, 0.76) 100%),
+    url('/assets/aistudio/download__2__363edb76.jpg');
+  background-size: 100% 100%, 170% auto;
+  background-position: center, 50% 44%;
+  color: #E2E8F0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, filter 0.18s ease, color 0.18s ease, background-position 0.35s ease;
+}
+
+.btn-vibranium-dark:hover {
+  border-color: rgba(124, 107, 242, 0.58);
+  filter: brightness(1.16);
+  background-position: center, 54% 40%;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Smooth Ambient Drift (compositor-only) */
+@keyframes omniOrbitFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(1.2deg);
+  }
+}
+
+.omni-float {
+  animation: omniOrbitFloat 7s ease-in-out infinite;
+}
+
+@keyframes omniBackdropDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-1.2%, -1.5%, 0) scale(1.1);
+  }
+}
+
+@keyframes omniAuraPulse {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.06);
+  }
+}
+
+.omni-backdrop-drift {
+  animation: omniBackdropDrift 16s ease-in-out infinite;
+}
+
+.omni-aura-pulse {
+  animation: omniAuraPulse 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
